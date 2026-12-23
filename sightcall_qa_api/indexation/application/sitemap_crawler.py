@@ -1,7 +1,6 @@
 import random
 import time
 import xml.etree.ElementTree as ET
-from typing import List
 
 from haystack import component
 
@@ -23,7 +22,7 @@ class SitemapCrawler:
         self._base_delay_seconds = base_delay_seconds
         self._max_delay_seconds = max_delay_seconds
 
-    @component.output_types(urls=List[str])
+    @component.output_types(urls=list[str])
     def run(self, root_url: str) -> dict:
         visited_urls: set[Url] = set()
         collected_links: list[Url] = []
@@ -61,9 +60,7 @@ class SitemapCrawler:
     def _parse_index(self, sitemap_xml: str) -> list[Url]:
         root = ET.fromstring(sitemap_xml)
         namespace = {"ns": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-        if root.tag.endswith("urlset"):
-            locations = root.findall(".//ns:loc", namespace)
-        elif root.tag.endswith("sitemapindex"):
+        if root.tag.endswith("urlset") or root.tag.endswith("sitemapindex"):
             locations = root.findall(".//ns:loc", namespace)
         else:
             locations = []

@@ -33,7 +33,7 @@ def indexation(
         with console.status("Indexing documents...", spinner="dots"):
             document_count = indexer.run(Url(sitemap_url), DuplicatePolicy(policy))
         console.print(f"Successfully indexed {document_count} documents!")
-    except Exception as _:
+    except Exception as _:  # noqa: BLE001 - the CLI prints any failure and exits with 1
         console.print_exception()
         raise typer.Exit(code=1)
 

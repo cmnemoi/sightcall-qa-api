@@ -43,5 +43,5 @@ def chat_endpoint(
     try:
         chatbot = HaystackChatbot(document_store, embedder, llm, retriever)
         return chatbot.answer(request.question)
-    except Exception as error:
+    except Exception as error:  # noqa: BLE001 - any failure becomes an HTTP 500
         raise HTTPException(status_code=HTTPStatus.INTERNAL_SERVER_ERROR, detail=f"Chatbot error: {error}")
